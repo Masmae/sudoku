@@ -17,7 +17,8 @@
   "evenOdd+windoku|5": 1,
   "evenOdd+renban|5": 1,
   "evenOdd+renban|4": 1,
-  "renban+xv|5": 1
+  "renban+xv|5": 1,
+  "evenOdd+palindrome|5": 1
  },
  "missed": {},
  "ratings": {
@@ -59,7 +60,11 @@
   "evenOdd+renban": {
    "fun": 1,
    "hard": 1
+  },
+  "renban+xv": {
+   "fun": 1,
+   "easy": 1
   }
  },
- "updated": "2026-11-27"
+ "updated": "2026-11-28"
 }
