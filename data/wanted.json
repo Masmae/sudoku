@@ -18,7 +18,8 @@
   "evenOdd+renban|5": 1,
   "evenOdd+renban|4": 1,
   "renban+xv|5": 1,
-  "evenOdd+palindrome|5": 1
+  "evenOdd+palindrome|5": 1,
+  "evenOdd+palindrome|4": 1
  },
  "missed": {},
  "ratings": {
@@ -64,6 +65,10 @@
   "renban+xv": {
    "fun": 1,
    "easy": 1
+  },
+  "evenOdd+palindrome": {
+   "fun": 1,
+   "hard": 1
   }
  },
  "updated": "2026-11-28"
