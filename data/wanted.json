@@ -98,6 +98,9 @@
   "antiKing+antiKnight+quadruple": {
    "fun": 1,
    "easy": 1
+  },
+  "antiKing+consecutive+thermo": {
+   "fun": 1
   }
  },
  "updated": "2026-11-29"
