@@ -23,7 +23,8 @@
   "antiKnight+arrow+evenOdd|5": 1,
   "consecutive+quadruple+windoku|5": 1,
   "nonConsecutive+renban+thermo|5": 1,
-  "antiKing+antiKnight+quadruple|5": 1
+  "antiKing+antiKnight+quadruple|5": 1,
+  "antiKing+consecutive+thermo|5": 1
  },
  "missed": {},
  "ratings": {
