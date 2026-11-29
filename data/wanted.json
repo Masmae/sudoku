@@ -20,7 +20,8 @@
   "renban+xv|5": 1,
   "evenOdd+palindrome|5": 1,
   "evenOdd+palindrome|4": 1,
-  "antiKnight+arrow+evenOdd|5": 1
+  "antiKnight+arrow+evenOdd|5": 1,
+  "consecutive+quadruple+windoku|5": 1
  },
  "missed": {},
  "ratings": {
