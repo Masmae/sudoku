@@ -93,6 +93,10 @@
   "diagonal+quadruple": {
    "fun": 1,
    "ok": 1
+  },
+  "antiKing+antiKnight+quadruple": {
+   "fun": 1,
+   "easy": 1
   }
  },
  "updated": "2026-11-29"
