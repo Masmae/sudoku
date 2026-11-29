@@ -19,7 +19,8 @@
   "evenOdd+renban|4": 1,
   "renban+xv|5": 1,
   "evenOdd+palindrome|5": 1,
-  "evenOdd+palindrome|4": 1
+  "evenOdd+palindrome|4": 1,
+  "antiKnight+arrow+evenOdd|5": 1
  },
  "missed": {},
  "ratings": {
@@ -71,5 +72,5 @@
    "hard": 1
   }
  },
- "updated": "2026-11-28"
+ "updated": "2026-11-29"
 }
