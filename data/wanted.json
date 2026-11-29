@@ -75,6 +75,10 @@
   "antiKnight+arrow+evenOdd": {
    "fun": 1,
    "ok": 1
+  },
+  "consecutive+quadruple+windoku": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-11-29"
