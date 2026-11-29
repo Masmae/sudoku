@@ -105,6 +105,10 @@
   "antiKing+consecutive+thermo": {
    "fun": 1,
    "ok": 1
+  },
+  "antiKing+diagonal+kropki": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-11-29"
