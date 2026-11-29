@@ -84,6 +84,10 @@
   "nonConsecutive+renban+thermo": {
    "fun": 1,
    "ok": 1
+  },
+  "antiKing+germanWhisper+thermo": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-11-29"
