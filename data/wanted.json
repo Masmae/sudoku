@@ -115,6 +115,10 @@
   "evenOdd+quadruple+xv": {
    "fun": 1,
    "ok": 1
+  },
+  "diagonal+nonConsecutive+palindrome": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-11-30"
