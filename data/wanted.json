@@ -28,7 +28,8 @@
   "antiKing+palindrome+xv|5": 1,
   "antiKing+diagonal+kropki|5": 1,
   "evenOdd+kropki+sandwich|5": 1,
-  "evenOdd+quadruple+xv|5": 1
+  "evenOdd+quadruple+xv|5": 1,
+  "arrow+windoku|5": 1
  },
  "missed": {},
  "ratings": {
