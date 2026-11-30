@@ -33,7 +33,8 @@
   "germanWhisper+nonConsecutive+xv|5": 1,
   "palindrome+windoku|5": 1,
   "nonConsecutive+renban+thermo|4": 1,
-  "antiKing+germanWhisper+thermo|4": 1
+  "antiKing+germanWhisper+thermo|4": 1,
+  "antiKnight+killer+thermo|4": 1
  },
  "missed": {},
  "ratings": {
