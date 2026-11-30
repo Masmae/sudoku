@@ -7,7 +7,7 @@
   "antiKnight+diagonal|4": 1,
   "antiKnight+diagonal|3": 1,
   "antiKnight+palindrome+sandwich|4": 2,
-  "diagonal+nonConsecutive+palindrome|4": 1,
+  "diagonal+nonConsecutive+palindrome|4": 2,
   "evenOdd+killer+quadruple|4": 1,
   "arrow+diagonal+nonConsecutive|4": 1,
   "evenOdd+kropki+sandwich|4": 1,
