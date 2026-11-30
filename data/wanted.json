@@ -26,7 +26,8 @@
   "antiKing+antiKnight+quadruple|5": 1,
   "antiKing+consecutive+thermo|5": 1,
   "antiKing+palindrome+xv|5": 1,
-  "antiKing+diagonal+kropki|5": 1
+  "antiKing+diagonal+kropki|5": 1,
+  "evenOdd+kropki+sandwich|5": 1
  },
  "missed": {},
  "ratings": {
@@ -111,5 +112,5 @@
    "ok": 1
   }
  },
- "updated": "2026-11-29"
+ "updated": "2026-11-30"
 }
