@@ -130,6 +130,10 @@
   "germanWhisper+nonConsecutive+xv": {
    "fun": 1,
    "ok": 1
+  },
+  "palindrome+windoku": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-11-30"
