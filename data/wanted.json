@@ -29,7 +29,8 @@
   "antiKing+diagonal+kropki|5": 1,
   "evenOdd+kropki+sandwich|5": 1,
   "evenOdd+quadruple+xv|5": 1,
-  "arrow+windoku|5": 1
+  "arrow+windoku|5": 1,
+  "germanWhisper+nonConsecutive+xv|5": 1
  },
  "missed": {},
  "ratings": {
@@ -118,6 +119,14 @@
    "ok": 1
   },
   "diagonal+nonConsecutive+palindrome": {
+   "fun": 1,
+   "ok": 1
+  },
+  "arrow+windoku": {
+   "fun": 1,
+   "ok": 1
+  },
+  "germanWhisper+nonConsecutive+xv": {
    "fun": 1,
    "ok": 1
   }
