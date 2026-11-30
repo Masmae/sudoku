@@ -111,6 +111,10 @@
   "antiKing+diagonal+kropki": {
    "fun": 1,
    "ok": 1
+  },
+  "evenOdd+quadruple+xv": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-11-30"
