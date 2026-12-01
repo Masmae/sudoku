@@ -143,6 +143,10 @@
   "antiKnight+nonConsecutive+palindrome": {
    "fun": 1,
    "ok": 1
+  },
+  "antiKnight+evenOdd+kropki": {
+   "fun": 1,
+   "easy": 1
   }
  },
  "updated": "2026-12-01"
