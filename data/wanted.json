@@ -138,6 +138,10 @@
   "palindrome+windoku": {
    "fun": 1,
    "ok": 1
+  },
+  "antiKnight+nonConsecutive+palindrome": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-12-01"
