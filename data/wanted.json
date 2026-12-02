@@ -30,7 +30,7 @@
   "evenOdd+kropki+sandwich|5": 1,
   "evenOdd+quadruple+xv|5": 1,
   "arrow+windoku|5": 1,
-  "germanWhisper+nonConsecutive+xv|5": 1,
+  "germanWhisper+nonConsecutive+xv|5": 2,
   "palindrome+windoku|5": 1,
   "nonConsecutive+renban+thermo|4": 1,
   "antiKing+germanWhisper+thermo|4": 1,
@@ -153,6 +153,10 @@
    "easy": 1
   },
   "quadruple+xv": {
+   "fun": 1,
+   "ok": 1
+  },
+  "arrow+nonConsecutive+palindrome": {
    "fun": 1,
    "ok": 1
   }
