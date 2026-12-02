@@ -38,7 +38,8 @@
   "antiKnight+nonConsecutive+palindrome|5": 1,
   "antiKnight+evenOdd+kropki|5": 1,
   "antiKnight+arrow+evenOdd|4": 1,
-  "quadruple+xv|5": 1
+  "quadruple+xv|5": 1,
+  "antiKing+germanWhisper+thermo|5": 1
  },
  "missed": {},
  "ratings": {
