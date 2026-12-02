@@ -8,7 +8,7 @@
   "antiKnight+diagonal|3": 1,
   "antiKnight+palindrome+sandwich|4": 2,
   "diagonal+nonConsecutive+palindrome|4": 2,
-  "evenOdd+killer+quadruple|4": 1,
+  "evenOdd+killer+quadruple|4": 2,
   "arrow+diagonal+nonConsecutive|4": 2,
   "evenOdd+kropki+sandwich|4": 1,
   "antiKing+palindrome+xv|4": 2,
@@ -149,8 +149,9 @@
    "ok": 1
   },
   "antiKnight+evenOdd+kropki": {
-   "fun": 1,
-   "easy": 1
+   "fun": 2,
+   "easy": 1,
+   "ok": 1
   },
   "quadruple+xv": {
    "fun": 1,
