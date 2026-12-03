@@ -42,7 +42,8 @@
   "antiKing+germanWhisper+thermo|5": 1,
   "arrow+nonConsecutive+palindrome|5": 1,
   "antiKnight+sandwich|4": 1,
-  "nonConsecutive+palindrome|5": 1
+  "nonConsecutive+palindrome|5": 1,
+  "germanWhisper+palindrome|5": 1
  },
  "missed": {},
  "ratings": {
@@ -164,6 +165,10 @@
    "ok": 1
   },
   "antiKnight+sandwich": {
+   "fun": 1,
+   "ok": 1
+  },
+  "nonConsecutive+palindrome": {
    "fun": 1,
    "ok": 1
   }
