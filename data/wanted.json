@@ -41,7 +41,8 @@
   "quadruple+xv|5": 1,
   "antiKing+germanWhisper+thermo|5": 1,
   "arrow+nonConsecutive+palindrome|5": 1,
-  "antiKnight+sandwich|4": 1
+  "antiKnight+sandwich|4": 1,
+  "nonConsecutive+palindrome|5": 1
  },
  "missed": {},
  "ratings": {
