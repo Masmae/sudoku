@@ -43,7 +43,8 @@
   "arrow+nonConsecutive+palindrome|5": 1,
   "antiKnight+sandwich|4": 1,
   "nonConsecutive+palindrome|5": 1,
-  "germanWhisper+palindrome|5": 1
+  "germanWhisper+palindrome|5": 1,
+  "evenOdd+quadruple+thermo|5": 1
  },
  "missed": {},
  "ratings": {
