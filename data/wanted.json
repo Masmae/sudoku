@@ -174,6 +174,10 @@
   "nonConsecutive+palindrome": {
    "fun": 1,
    "ok": 1
+  },
+  "arrow+greaterThan+nonConsecutive": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-12-04"
