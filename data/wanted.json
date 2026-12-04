@@ -179,6 +179,10 @@
   "arrow+greaterThan+nonConsecutive": {
    "fun": 1,
    "ok": 1
+  },
+  "antiKnight+quadruple": {
+   "fun": 1,
+   "easy": 1
   }
  },
  "updated": "2026-12-04"
