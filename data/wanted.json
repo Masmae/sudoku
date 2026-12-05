@@ -24,7 +24,7 @@
   "consecutive+quadruple+windoku|5": 1,
   "nonConsecutive+renban+thermo|5": 2,
   "antiKing+antiKnight+quadruple|5": 3,
-  "antiKing+consecutive+thermo|5": 1,
+  "antiKing+consecutive+thermo|5": 2,
   "antiKing+palindrome+xv|5": 1,
   "antiKing+diagonal+kropki|5": 3,
   "evenOdd+kropki+sandwich|5": 1,
