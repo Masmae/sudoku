@@ -25,7 +25,7 @@
   "nonConsecutive+renban+thermo|5": 2,
   "antiKing+antiKnight+quadruple|5": 3,
   "antiKing+consecutive+thermo|5": 2,
-  "antiKing+palindrome+xv|5": 1,
+  "antiKing+palindrome+xv|5": 2,
   "antiKing+diagonal+kropki|5": 3,
   "evenOdd+kropki+sandwich|5": 1,
   "evenOdd+quadruple+xv|5": 1,
