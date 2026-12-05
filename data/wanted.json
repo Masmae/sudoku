@@ -190,6 +190,10 @@
   "antiKing+greaterThan+xv": {
    "fun": 1,
    "ok": 1
+  },
+  "antiKnight+evenOdd+renban": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-12-05"
