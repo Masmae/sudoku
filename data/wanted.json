@@ -50,7 +50,8 @@
   "antiKnight+palindrome+sandwich|5": 1,
   "antiKing+greaterThan+xv|4": 1,
   "antiKnight+evenOdd+renban|5": 1,
-  "antiKing+antiKnight+quadruple|4": 1
+  "antiKing+antiKnight+quadruple|4": 1,
+  "antiKing+palindrome|5": 1
  },
  "missed": {},
  "ratings": {
@@ -124,8 +125,9 @@
    "ok": 1
   },
   "antiKing+antiKnight+quadruple": {
-   "fun": 2,
-   "easy": 2
+   "fun": 3,
+   "easy": 2,
+   "ok": 1
   },
   "antiKing+consecutive+thermo": {
    "fun": 1,
