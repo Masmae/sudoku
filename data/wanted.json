@@ -48,7 +48,8 @@
   "arrow+greaterThan+nonConsecutive|5": 1,
   "antiKnight+quadruple|5": 1,
   "antiKnight+palindrome+sandwich|5": 1,
-  "antiKing+greaterThan+xv|4": 1
+  "antiKing+greaterThan+xv|4": 1,
+  "antiKnight+evenOdd+renban|5": 1
  },
  "missed": {},
  "ratings": {
@@ -185,7 +186,11 @@
   "antiKnight+quadruple": {
    "fun": 1,
    "easy": 1
+  },
+  "antiKing+greaterThan+xv": {
+   "fun": 1,
+   "ok": 1
   }
  },
- "updated": "2026-12-04"
+ "updated": "2026-12-05"
 }
