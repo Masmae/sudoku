@@ -49,7 +49,8 @@
   "antiKnight+quadruple|5": 1,
   "antiKnight+palindrome+sandwich|5": 1,
   "antiKing+greaterThan+xv|4": 1,
-  "antiKnight+evenOdd+renban|5": 1
+  "antiKnight+evenOdd+renban|5": 1,
+  "antiKing+antiKnight+quadruple|4": 1
  },
  "missed": {},
  "ratings": {
