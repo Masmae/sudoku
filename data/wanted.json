@@ -52,7 +52,8 @@
   "antiKnight+evenOdd+renban|5": 1,
   "antiKing+antiKnight+quadruple|4": 1,
   "antiKing+palindrome|5": 1,
-  "renban+thermo|5": 1
+  "renban+thermo|5": 1,
+  "palindrome+thermo|4": 1
  },
  "missed": {},
  "ratings": {
