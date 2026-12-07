@@ -200,6 +200,10 @@
   "antiKnight+evenOdd+renban": {
    "fun": 1,
    "ok": 1
+  },
+  "antiKing+sandwich": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-12-07"
