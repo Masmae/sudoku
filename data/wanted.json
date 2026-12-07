@@ -53,7 +53,8 @@
   "antiKing+antiKnight+quadruple|4": 1,
   "antiKing+palindrome|5": 1,
   "renban+thermo|5": 1,
-  "palindrome+thermo|4": 1
+  "palindrome+thermo|4": 1,
+  "antiKing+sandwich|4": 1
  },
  "missed": {},
  "ratings": {
@@ -201,5 +202,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-06"
+ "updated": "2026-12-07"
 }
