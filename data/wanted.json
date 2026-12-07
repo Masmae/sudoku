@@ -55,7 +55,8 @@
   "renban+thermo|5": 1,
   "palindrome+thermo|4": 1,
   "antiKing+sandwich|4": 1,
-  "antiKing+windoku|5": 1
+  "antiKing+windoku|5": 1,
+  "diagonal+renban|5": 1
  },
  "missed": {},
  "ratings": {
@@ -203,6 +204,10 @@
    "ok": 1
   },
   "antiKing+sandwich": {
+   "fun": 1,
+   "ok": 1
+  },
+  "antiKing+windoku": {
    "fun": 1,
    "ok": 1
   }
