@@ -111,8 +111,8 @@
    "hard": 1
   },
   "antiKnight+arrow+evenOdd": {
-   "fun": 1,
-   "ok": 1
+   "fun": 2,
+   "ok": 2
   },
   "consecutive+quadruple+windoku": {
    "fun": 1,
