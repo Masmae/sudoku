@@ -58,7 +58,8 @@
   "antiKing+windoku|5": 1,
   "diagonal+renban|5": 2,
   "antiKing+diagonal+kropki|4": 1,
-  "diagonal+renban|4": 1
+  "diagonal+renban|4": 1,
+  "antiKing+nonConsecutive+sandwich|5": 1
  },
  "missed": {},
  "ratings": {
