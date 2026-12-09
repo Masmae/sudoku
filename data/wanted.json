@@ -59,7 +59,8 @@
   "diagonal+renban|5": 2,
   "antiKing+diagonal+kropki|4": 1,
   "diagonal+renban|4": 1,
-  "antiKing+nonConsecutive+sandwich|5": 1
+  "antiKing+nonConsecutive+sandwich|5": 1,
+  "evenOdd+germanWhisper+quadruple|5": 1
  },
  "missed": {},
  "ratings": {
@@ -218,5 +219,5 @@
    "hard": 1
   }
  },
- "updated": "2026-12-08"
+ "updated": "2026-12-09"
 }
