@@ -50,7 +50,7 @@
   "antiKnight+palindrome+sandwich|5": 1,
   "antiKing+greaterThan+xv|4": 1,
   "antiKnight+evenOdd+renban|5": 1,
-  "antiKing+antiKnight+quadruple|4": 1,
+  "antiKing+antiKnight+quadruple|4": 2,
   "antiKing+palindrome|5": 1,
   "renban+thermo|5": 1,
   "palindrome+thermo|4": 1,
@@ -217,6 +217,10 @@
   },
   "diagonal+renban": {
    "hard": 1
+  },
+  "evenOdd+germanWhisper+quadruple": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-12-09"
