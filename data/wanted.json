@@ -60,7 +60,8 @@
   "antiKing+diagonal+kropki|4": 1,
   "diagonal+renban|4": 1,
   "antiKing+nonConsecutive+sandwich|5": 1,
-  "evenOdd+germanWhisper+quadruple|5": 1
+  "evenOdd+germanWhisper+quadruple|5": 1,
+  "antiKnight+nonConsecutive+palindrome|4": 1
  },
  "missed": {},
  "ratings": {
@@ -192,8 +193,8 @@
    "ok": 1
   },
   "arrow+greaterThan+nonConsecutive": {
-   "fun": 2,
-   "ok": 2
+   "fun": 3,
+   "ok": 3
   },
   "antiKnight+quadruple": {
    "fun": 1,
