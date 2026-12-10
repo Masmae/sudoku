@@ -45,7 +45,7 @@
   "nonConsecutive+palindrome|5": 1,
   "germanWhisper+palindrome|5": 1,
   "evenOdd+quadruple+thermo|5": 1,
-  "arrow+greaterThan+nonConsecutive|5": 2,
+  "arrow+greaterThan+nonConsecutive|5": 3,
   "antiKnight+quadruple|5": 1,
   "antiKnight+palindrome+sandwich|5": 1,
   "antiKing+greaterThan+xv|4": 1,
