@@ -221,6 +221,10 @@
   "evenOdd+germanWhisper+quadruple": {
    "fun": 1,
    "ok": 1
+  },
+  "diagonal+sandwich": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-12-10"
