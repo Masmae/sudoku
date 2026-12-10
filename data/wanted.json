@@ -45,7 +45,7 @@
   "nonConsecutive+palindrome|5": 1,
   "germanWhisper+palindrome|5": 1,
   "evenOdd+quadruple+thermo|5": 1,
-  "arrow+greaterThan+nonConsecutive|5": 1,
+  "arrow+greaterThan+nonConsecutive|5": 2,
   "antiKnight+quadruple|5": 1,
   "antiKnight+palindrome+sandwich|5": 1,
   "antiKing+greaterThan+xv|4": 1,
@@ -192,8 +192,8 @@
    "ok": 1
   },
   "arrow+greaterThan+nonConsecutive": {
-   "fun": 1,
-   "ok": 1
+   "fun": 2,
+   "ok": 2
   },
   "antiKnight+quadruple": {
    "fun": 1,
@@ -223,5 +223,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-09"
+ "updated": "2026-12-10"
 }
