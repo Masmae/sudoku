@@ -86,9 +86,9 @@
    "ok": 2
   },
   "antiKing+palindrome+xv": {
-   "fun": 3,
+   "fun": 4,
    "hard": 1,
-   "ok": 2
+   "ok": 3
   },
   "renban+sandwich+windoku": {
    "fun": 1,
