@@ -229,6 +229,10 @@
   "diagonal+sandwich": {
    "fun": 1,
    "ok": 1
+  },
+  "germanWhisper+palindrome": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-12-12"
