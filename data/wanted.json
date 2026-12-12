@@ -141,8 +141,8 @@
    "ok": 1
   },
   "antiKing+consecutive+thermo": {
-   "fun": 1,
-   "ok": 1
+   "fun": 2,
+   "ok": 2
   },
   "antiKing+diagonal+kropki": {
    "fun": 2,
@@ -229,5 +229,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-11"
+ "updated": "2026-12-12"
 }
