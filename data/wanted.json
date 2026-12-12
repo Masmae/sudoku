@@ -65,7 +65,8 @@
   "killer+windoku|5": 1,
   "germanWhisper+palindrome|4": 1,
   "greaterThan+xv|5": 1,
-  "evenOdd+xv|4": 1
+  "evenOdd+xv|4": 1,
+  "kropki+windoku|5": 1
  },
  "missed": {},
  "ratings": {
