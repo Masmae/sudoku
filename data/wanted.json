@@ -13,7 +13,7 @@
   "evenOdd+kropki+sandwich|4": 1,
   "antiKing+palindrome+xv|4": 2,
   "antiKing+palindrome+xv|3": 1,
-  "renban+sandwich+windoku|4": 1,
+  "renban+sandwich+windoku|4": 2,
   "evenOdd+windoku|5": 1,
   "evenOdd+renban|5": 1,
   "evenOdd+renban|4": 1,
@@ -34,7 +34,7 @@
   "palindrome+windoku|5": 1,
   "nonConsecutive+renban+thermo|4": 1,
   "antiKing+germanWhisper+thermo|4": 1,
-  "antiKnight+killer+thermo|4": 2,
+  "antiKnight+killer+thermo|4": 4,
   "antiKnight+nonConsecutive+palindrome|5": 1,
   "antiKnight+evenOdd+kropki|5": 3,
   "antiKnight+arrow+evenOdd|4": 1,
@@ -68,7 +68,9 @@
   "evenOdd+xv|4": 1,
   "kropki+windoku|5": 1
  },
- "missed": {},
+ "missed": {
+  "antiKnight+killer+thermo|4": 2
+ },
  "ratings": {
   "antiKing+germanWhisper": {
    "ok": 1
@@ -234,6 +236,10 @@
    "ok": 1
   },
   "germanWhisper+palindrome": {
+   "fun": 1,
+   "ok": 1
+  },
+  "germanWhisper": {
    "fun": 1,
    "ok": 1
   }
