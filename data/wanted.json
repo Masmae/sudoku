@@ -6,7 +6,7 @@
   "nonConsecutive+xv|4": 1,
   "antiKnight+diagonal|4": 1,
   "antiKnight+diagonal|3": 1,
-  "antiKnight+palindrome+sandwich|4": 2,
+  "antiKnight+palindrome+sandwich|4": 3,
   "diagonal+nonConsecutive+palindrome|4": 2,
   "evenOdd+killer+quadruple|4": 2,
   "arrow+diagonal+nonConsecutive|4": 2,
@@ -248,5 +248,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-13"
+ "updated": "2026-12-14"
 }
