@@ -22,7 +22,7 @@
   "evenOdd+palindrome|4": 1,
   "antiKnight+arrow+evenOdd|5": 2,
   "consecutive+quadruple+windoku|5": 1,
-  "nonConsecutive+renban+thermo|5": 3,
+  "nonConsecutive+renban+thermo|5": 4,
   "antiKing+antiKnight+quadruple|5": 3,
   "antiKing+consecutive+thermo|5": 3,
   "antiKing+palindrome+xv|5": 3,
@@ -244,6 +244,10 @@
    "ok": 1
   },
   "antiKnight+killer+thermo": {
+   "fun": 1,
+   "ok": 1
+  },
+  "arrow+diagonal+nonConsecutive": {
    "fun": 1,
    "ok": 1
   }
