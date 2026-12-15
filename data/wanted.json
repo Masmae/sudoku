@@ -135,8 +135,8 @@
    "easy": 1
   },
   "antiKing+germanWhisper+thermo": {
-   "fun": 1,
-   "ok": 1
+   "fun": 2,
+   "ok": 2
   },
   "diagonal+quadruple": {
    "fun": 1,
@@ -248,5 +248,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-14"
+ "updated": "2026-12-15"
 }
