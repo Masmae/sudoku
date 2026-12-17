@@ -190,8 +190,8 @@
    "ok": 1
   },
   "arrow+nonConsecutive+palindrome": {
-   "fun": 1,
-   "ok": 1
+   "fun": 2,
+   "ok": 2
   },
   "antiKnight+sandwich": {
    "fun": 1,
