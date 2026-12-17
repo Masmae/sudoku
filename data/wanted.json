@@ -40,7 +40,7 @@
   "antiKnight+arrow+evenOdd|4": 1,
   "quadruple+xv|5": 1,
   "antiKing+germanWhisper+thermo|5": 2,
-  "arrow+nonConsecutive+palindrome|5": 1,
+  "arrow+nonConsecutive+palindrome|5": 2,
   "antiKnight+sandwich|4": 1,
   "nonConsecutive+palindrome|5": 1,
   "germanWhisper+palindrome|5": 1,
@@ -260,5 +260,5 @@
    "fun": 1
   }
  },
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }
