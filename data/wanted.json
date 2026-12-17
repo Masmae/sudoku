@@ -67,7 +67,8 @@
   "greaterThan+xv|5": 1,
   "evenOdd+xv|4": 1,
   "kropki+windoku|5": 1,
-  "diagonal+germanWhisper+nonConsecutive|5": 1
+  "diagonal+germanWhisper+nonConsecutive|5": 1,
+  "diagonal+kropki|4": 1
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2
