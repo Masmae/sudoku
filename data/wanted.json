@@ -36,7 +36,7 @@
   "antiKing+germanWhisper+thermo|4": 1,
   "antiKnight+killer+thermo|4": 5,
   "antiKnight+nonConsecutive+palindrome|5": 1,
-  "antiKnight+evenOdd+kropki|5": 3,
+  "antiKnight+evenOdd+kropki|5": 4,
   "antiKnight+arrow+evenOdd|4": 1,
   "quadruple+xv|5": 1,
   "antiKing+germanWhisper+thermo|5": 2,
@@ -182,9 +182,9 @@
    "ok": 1
   },
   "antiKnight+evenOdd+kropki": {
-   "fun": 2,
+   "fun": 3,
    "easy": 1,
-   "ok": 1
+   "ok": 2
   },
   "quadruple+xv": {
    "fun": 1,
@@ -259,7 +259,11 @@
   },
   "antiKing+thermo": {
    "fun": 1
+  },
+  "diagonal+kropki": {
+   "fun": 1,
+   "ok": 1
   }
  },
- "updated": "2026-12-17"
+ "updated": "2026-12-18"
 }
