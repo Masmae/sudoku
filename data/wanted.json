@@ -34,7 +34,7 @@
   "palindrome+windoku|5": 1,
   "nonConsecutive+renban+thermo|4": 1,
   "antiKing+germanWhisper+thermo|4": 1,
-  "antiKnight+killer+thermo|4": 5,
+  "antiKnight+killer+thermo|4": 6,
   "antiKnight+nonConsecutive+palindrome|5": 1,
   "antiKnight+evenOdd+kropki|5": 4,
   "antiKnight+arrow+evenOdd|4": 1,
