@@ -263,6 +263,10 @@
   "diagonal+kropki": {
    "fun": 1,
    "ok": 1
+  },
+  "antiKing+renban": {
+   "fun": 1,
+   "ok": 1
   }
  },
  "updated": "2026-12-20"
