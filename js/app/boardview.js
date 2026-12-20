@@ -25,6 +25,10 @@ export function highlightsFor(step, level) {
 export const emptyHighlights = () => highlightsFor(null, 0);
 
 const CELL = 100, PAD = 4, INNER = (CELL - 2 * PAD) / 3;
+let boards = 0;
+// The board's focus ring shows when you use the keyboard, not after every tap.
+document.addEventListener("keydown", () => { document.documentElement.dataset.kbd = ""; }, true);
+document.addEventListener("pointerdown", () => { delete document.documentElement.dataset.kbd; }, true);
 const candPoint = (c, d) => [COL[c] * CELL + PAD + ((d - 1) % 3 + 0.5) * INNER, ROW[c] * CELL + PAD + (Math.floor((d - 1) / 3) + 0.5) * INNER];
 
 export class BoardView {
@@ -33,17 +37,21 @@ export class BoardView {
     this.onDrag = onDrag;     // (cell, isFirst): dragging across cells selects several
     this.dragFrom = null; this.dragLast = null;
     this.cells = [];
+    // A grid of 9 rows (role="row" boxes with display: contents) whose selected cell is the active descendant.
     this.board = h("div", { class: "board", role: "grid", "aria-label": label, tabindex: "0" });
+    this.id = `b${++boards}`;
+    const rows = Array.from({ length: 9 }, () => h("div", { class: "board-row", role: "row" }));
     for (let i = 0; i < 81; i++) {
-      const el = h("div", { class: "cell", role: "gridcell", "data-i": i });
+      const el = h("div", { class: "cell", role: "gridcell", "data-i": i, id: `${this.id}-c${i}`, "aria-selected": "false" });
       el.addEventListener("pointerdown", (e) => {
         e.preventDefault(); this.board.focus({ preventScroll: true });
         this.onTap?.(i, e);
         this.dragFrom = this.dragLast = i;
       });
       this.cells.push(el);
-      this.board.append(el);
+      rows[Math.floor(i / 9)].append(el);
     }
+    this.board.append(...rows);
     const lines = svg("svg", { class: "gridlines", viewBox: "0 0 900 900", preserveAspectRatio: "none", "aria-hidden": "true" });
     for (let i = 1; i < 9; i++) {
       const cls = i % 3 === 0 ? "thick" : "thin";
@@ -83,6 +91,8 @@ export class BoardView {
     this.variantKey = key;
     this.variantSvg.replaceChildren(variantDefs(), drawVariant(features));
     this.board.classList.toggle("killer", !!features?.cages);
+    // The cell holding a cage's sum keeps its notes below the label.
+    this.labelCells = new Set((features?.cages ?? []).map((cage) => Math.min(...cage.cells)));
     const sw = features?.sandwich;
     this.el.classList.toggle("outside-clues", !!sw);
     this.outsideTop.replaceChildren(...(sw ? sw.cols.map((v) => h("span", {}, v === null ? "" : String(v))) : []));
@@ -96,6 +106,7 @@ export class BoardView {
   render(m) {
     const hl = m.hl ?? emptyHighlights();
     const wrong = m.wrong ?? new Set();
+    const clash = m.clash ?? new Set();
     const sel = m.selected ?? null;
     const hd = m.highlightDigit ?? null;
     // While a hint's pattern is on show, everything that isn't part of it steps back.
@@ -109,17 +120,18 @@ export class BoardView {
       let bg = "";
       if ([...hl.units].some((u) => UNITS[u].includes(i))) bg = hl.cells.has(i) ? "hint-cell" : "hint-unit";
       else if (hl.flagged.has(i)) bg = "hint-cell";
+      else if (i === sel) bg = "selected";       // its own tint, even when it holds the highlighted digit
       else if (hd && v === hd) bg = "same";
-      else if (i === sel) bg = "selected";
       else if (m.extra?.has(i)) bg = m.extra.get(i);
       else if (m.digitMode ? doneBoxes.has(BOX[i]) : sel !== null && sees(sel, i)) bg = "related";
-      el.className = "cell" + (bg ? " " + bg : "") + (hl.cells.has(i) && hl.roles.size ? " hint-ring" : "") + (m.colors?.[i] ? ` tint t${m.colors[i]}` : "") + (m.multi?.has(i) ? " multi" : "");
+      el.setAttribute("aria-selected", String(i === sel || !!m.multi?.has(i)));
+      el.className = "cell" + (bg ? " " + bg : "") + (this.labelCells?.has(i) ? " cage-label" : "") + (hl.cells.has(i) && hl.roles.size ? " hint-ring" : "") + (m.colors?.[i] ? ` tint t${m.colors[i]}` : "") + (m.multi?.has(i) ? " multi" : "") + (clash.has(i) ? " clash" : "");
       el.replaceChildren();
       const r = ROW[i] + 1, c = COL[i] + 1;
       if (v) {
         const cls = "v" + (m.given(i) ? " given" : "") + (wrong.has(i) ? " wrong" : "") + (m.pop === i ? " pop" : "");
         el.append(h("span", { class: cls }, String(v)));
-        el.setAttribute("aria-label", `Row ${r}, column ${c}, ${m.given(i) ? "given" : "entered"} ${v}${wrong.has(i) ? ", incorrect" : ""}`);
+        el.setAttribute("aria-label", `Row ${r}, column ${c}, ${m.given(i) ? "given" : "entered"} ${v}${clash.has(i) ? ", clashes" : ""}${wrong.has(i) ? ", incorrect" : ""}`);
       } else if (hl.ghost.has(i)) {
         el.append(h("span", { class: "v ghost" }, String(hl.ghost.get(i))));
         el.setAttribute("aria-label", `Row ${r}, column ${c}, hint: place ${hl.ghost.get(i)}`);
@@ -162,6 +174,8 @@ export class BoardView {
         el.setAttribute("aria-label", `Row ${r}, column ${c}, empty`);
       }
     }
+    if (sel === null) this.board.removeAttribute("aria-activedescendant");
+    else this.board.setAttribute("aria-activedescendant", this.cells[sel].id);
     // Selection frame glides between cells.
     if (sel === null) this.frame.style.display = "none";
     else {

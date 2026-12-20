@@ -1,5 +1,6 @@
 import * as store from "./storage.js";
 import { randomTransform, transformDrill, transformPuzzle, comboKey, seededRandom } from "../core/index.js";
+import { drillSeed } from "./mastery.js";
 
 // Every (variant or mix, level) has a stock of ready puzzles: the ones shipped in
 // data/variant-bank.json plus ones generated on this device. Using one queues exactly
@@ -247,11 +248,14 @@ export class Library {
     return this.run("practice", { technique: t });
   }
 
-  /** Validated drills for `t`, shuffled, each in a fresh random disguise. */
+  /**
+   * Validated drills for `t`, shuffled, each in a fresh random disguise. Each keeps the seed of
+   * the position behind its disguise, so mastery counts a position only once.
+   */
   async drills(t, { disguise = true } = {}) {
     const all = [...this.bundledDrills, ...this.bankDrills, ...this.extraDrills].filter((d) => d.technique === t);
     for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-    const shown = disguise ? all.map((d) => transformDrill(d, randomTransform())) : all;
+    const shown = all.map((d) => ({ ...(disguise ? transformDrill(d, randomTransform()) : d), seed: drillSeed(d) }));
     return this.run("validateDrills", { drills: shown });
   }
 
@@ -259,6 +263,6 @@ export class Library {
     const found = await this.run("findDrills", { technique: t, count });
     this.extraDrills.push(...found);
     store.save("drills", this.extraDrills.slice(-300));
-    return found;
+    return found.map((d) => ({ ...d, seed: drillSeed(d) }));
   }
 }

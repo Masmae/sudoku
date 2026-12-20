@@ -1,4 +1,4 @@
-import { TECHNIQUES, T } from "./technique.js";
+import { TECHNIQUES, T, withArticle } from "./technique.js";
 import { FINDERS } from "./techniques.js";
 import { SolveState } from "./state.js";
 import { parsePuzzle, puzzleString, hasNoConflicts } from "./board.js";
@@ -62,12 +62,12 @@ export function gradePuzzle(puzzle) {
 }
 
 export const nudge = (st) => {
-  const name = T[st.technique].name;
+  const name = withArticle(T[st.technique].name);
   if (["fullHouse", "hiddenSingle", "nakedSingle"].includes(st.technique)) {
-    return st.units.length ? `Look for a ${name} in ${unitNameOf(st.units[0])}.` : `Look for a ${name}.`;
+    return st.units.length ? `Look for ${name} in ${unitNameOf(st.units[0])}.` : `Look for ${name}.`;
   }
   const ds = [...st.digits].sort((a, b) => a - b).join(", ");
-  return ds ? `Look for a ${name} on ${st.digits.length > 1 ? "digits" : "digit"} ${ds}.` : `Look for a ${name}.`;
+  return ds ? `Look for ${name} on ${st.digits.length > 1 ? "digits" : "digit"} ${ds}.` : `Look for ${name}.`;
 };
 
 import { unitName as unitNameOf } from "./geo.js";

@@ -24,6 +24,8 @@ export const VARIANT_TECHNIQUES = [
 ];
 export const T = Object.fromEntries([...TECHNIQUES, ...VARIANT_TECHNIQUES].map((t) => [t.id, t]));
 export const placesDigits = (id) => ["fullHouse", "hiddenSingle", "nakedSingle", "bugPlusOne"].includes(id);
+/** "an X-Wing", "an Empty Rectangle", "a Unique Rectangle", "a Swordfish": the article goes by sound. */
+export const withArticle = (name) => `${/^[AEIOX]/.test(name) ? "an" : "a"} ${name}`;
 
 export function makeStep(technique) {
   return { technique, placements: [], eliminations: [], digits: [], units: [], cells: [],

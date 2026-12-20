@@ -86,8 +86,9 @@ function drawCage(add, cage) {
   add(svg("path", { class: "v-cage", d }));
   const tl = Math.min(...cage.cells);
   const label = String(cage.sum);
-  add(svg("rect", { class: "v-label-bg", x: COL[tl] * 100 + 3, y: ROW[tl] * 100 + 3, width: 12 + 12 * label.length, height: 26, rx: 4 }));
-  add(svg("text", { class: "v-cage-sum", x: COL[tl] * 100 + 9, y: ROW[tl] * 100 + 23 }, document.createTextNode(label)));
+  // The label sits in the top 25 units of the cell; that cell's notes start below it (style.css, .cage-label).
+  add(svg("rect", { class: "v-label-bg", x: COL[tl] * 100 + 2, y: ROW[tl] * 100 + 2, width: 10 + 11.5 * label.length, height: 23, rx: 4 }));
+  add(svg("text", { class: "v-cage-sum", x: COL[tl] * 100 + 6, y: ROW[tl] * 100 + 20 }, document.createTextNode(label)));
 }
 
 export function variantDefs() {

@@ -21,6 +21,7 @@ export class Game {
     this.notesMode = false;
     this.lockMode = false;   // number lock: pick a digit, then tap cells
     this.lockedDigit = null;
+    this.lockByDigit = false; // lock was armed by tapping a digit with no cell selected (releasing the digit ends it)
     this.paused = false;
     this.undoStack = [];
     this.redoStack = [];
@@ -73,7 +74,7 @@ export class Game {
   // ---- Colors ----
   paint(cells, color) {
     const list = cells.filter((c) => c !== null);
-    if (!list.length) return;
+    if (this.paused || !list.length) return;
     this.checkpoint();
     const allSame = list.every((c) => this.colors[c] === color);
     for (const c of list) this.colors[c] = allSame ? 0 : color;
@@ -86,7 +87,7 @@ export class Game {
     for (const c of list) { if (allSame) delete this.candColors[ck(c, d)]; else this.candColors[ck(c, d)] = this.colorPick; }
   }
   get hasColors() { return this.colors.some((x) => x) || Object.keys(this.candColors).length > 0; }
-  clearColors() { if (!this.hasColors) return; this.checkpoint(); this.colors = new Array(81).fill(0); this.candColors = {}; }
+  clearColors() { if (this.paused || !this.hasColors) return; this.checkpoint(); this.colors = new Array(81).fill(0); this.candColors = {}; }
 
   toJSON() {
     return { puzzle: this.puzzle, values: this.values, notes: this.notes, elapsed: this.elapsed, mistakes: this.mistakes, hintsUsed: this.hintsUsed,
@@ -179,6 +180,27 @@ export class Game {
     return mates;
   }
 
+  /**
+   * Cells whose digit visibly breaks a rule: the same digit twice in a row, column or box
+   * (and, in variants, in any other cells that can't repeat). Both cells of each clash are
+   * included. It compares only what is on the board, so it gives nothing away.
+   */
+  clashes() {
+    const out = new Set();
+    const v = this.values;
+    for (let c = 0; c < 81; c++) {
+      if (!v[c]) continue;
+      for (const p of this.noteMates(c)) if (v[p] === v[c]) { out.add(c); out.add(p); }
+    }
+    return out;
+  }
+
+  /** Worth asking about before it is replaced: any digit, note or color, or a minute on the clock. */
+  get hasProgress() {
+    return this.moves.length > 0 || this.values.some((v, c) => v !== this.givens[c]) || this.notes.some(Boolean)
+      || this.corner.some(Boolean) || this.hasColors || this.elapsed >= 60;
+  }
+
   get isSolved() { return this.values.every((v, i) => v === this.solution[i]); }
   isGiven(c) { return this.givens[c] !== 0; }
   isWrong(c) { return this.values[c] !== 0 && this.values[c] !== this.solution[c]; }
@@ -190,19 +212,32 @@ export class Game {
 
   // ---- Number lock ----
   toggleLock() {
+    if (this.paused) return;
     this.lockMode = !this.lockMode;
+    this.lockByDigit = false;
     this.multi.clear();
     if (this.lockMode && !this.lockedDigit && this.selected !== null && this.values[this.selected]) this.lockedDigit = this.values[this.selected];
     if (this.lockMode) this.selected = null;
     else this.lockedDigit = null;
   }
 
-  /** Keypad press: in lock mode it chooses the digit (press again to release it); otherwise it enters it. */
+  /**
+   * Keypad press: in lock mode it chooses the digit (press again to release it); otherwise it
+   * enters it. With no cell selected, it arms number lock with that digit (digit first, then
+   * tap cells); pressing the digit again releases it and ends the lock.
+   */
   pressDigit(d) {
+    if (this.paused) return;
     if (this.lockMode) {
       // No focused cell in lock mode: the digit's highlight is the focus.
       this.lockedDigit = this.lockedDigit === d ? null : d;
       this.selected = null;
+      if (!this.lockedDigit && this.lockByDigit) { this.lockMode = false; this.lockByDigit = false; }
+      return;
+    }
+    if (this.selected === null && this.multi.size === 0 && !this.isSolved) {
+      this.colorMode = false;
+      this.lockMode = true; this.lockByDigit = true; this.lockedDigit = d;
       return;
     }
     this.input(d);
@@ -217,10 +252,12 @@ export class Game {
       const next = ((d - 1 + k) % 9) + 1;
       if (this.placedCount(next) < 9) { this.lockedDigit = next; return; }
     }
+    if (this.lockByDigit) { this.lockMode = false; this.lockByDigit = false; }
   }
 
   /** Board tap: in lock mode with a digit chosen, applies it to the tapped cell. */
   tapCell(c) {
+    if (this.paused) return;
     if (this.colorMode && this.colorTarget === "cells") { this.multi.clear(); this.selected = c; this.paint([c], this.colorPick); return; }
     if (!this.lockMode) { const only = this.multi.size <= 1; this.multi.clear(); this.selected = this.selected === c && only ? null : c; return; }
     const v = this.values[c];
@@ -255,6 +292,7 @@ export class Game {
 
   /** Starts autocomplete: one undo step for the whole fill. Call fillNext() until it returns false. */
   beginAutocomplete() {
+    if (this.paused) return null;
     const plan = this.autocompletePlan();
     if (!plan) return null;
     this.checkpoint();
@@ -264,11 +302,20 @@ export class Game {
 
   fillCell(p) {
     this.assisted = true;
-    this.values[p.cell] = p.digit;
-    this.notes[p.cell] = 0; this.corner[p.cell] = 0;
-    for (const q of this.noteMates(p.cell)) { this.notes[q] &= ~bit(p.digit); this.corner[q] &= ~bit(p.digit); }
+    this.place(p.cell, p.digit, true);
     this.selected = p.cell;
-    this.pulseAround(p.cell);
+  }
+
+  /**
+   * Puts digit d in cell c and tidies up: the cell's own marks go, and (when `tidy`) d leaves
+   * the candidates and corner marks of every cell that can no longer hold it. Typing, Apply,
+   * Reveal and autocomplete all place digits through here, so they tidy the same way.
+   */
+  place(c, d, tidy) {
+    this.values[c] = d;
+    this.notes[c] = 0; this.corner[c] = 0;
+    if (tidy) for (const q of this.noteMates(c)) { this.notes[q] &= ~bit(d); this.corner[q] &= ~bit(d); }
+    this.pulseAround(c);
   }
 
   checkpoint() {
@@ -279,7 +326,7 @@ export class Game {
   }
 
   input(d) {
-    if (this.isSolved) return;
+    if (this.paused || this.isSolved) return;
     if (this.colorMode && this.colorTarget === "notes") { this.paintNote(d); return; }
     const several = this.multi.size > 1;
     // Notes mode, or several cells selected: the digit goes in as a pencil mark.
@@ -295,15 +342,15 @@ export class Game {
     const c = this.selected;
     if (c === null || this.isGiven(c) || this.values[c] === d) return;
     this.checkpoint();
-    this.values[c] = d;
-    this.notes[c] = 0; this.corner[c] = 0;
+    const right = d === this.solution[c];
+    // A wrong digit leaves the other cells' notes alone, so undoing it loses nothing.
+    this.place(c, d, right && this.autoRemoveNotes);
     this.pop = c;
-    if (d !== this.solution[c]) { this.mistakes++; this.shake = c; }
-    else if (this.autoRemoveNotes) for (const p of this.noteMates(c)) { this.notes[p] &= ~bit(d); this.corner[p] &= ~bit(d); }
-    this.pulseAround(c);
+    if (!right) { this.mistakes++; this.shake = c; }
   }
 
   erase() {
+    if (this.paused) return;
     const list = this.targets().filter((c) => !this.isGiven(c) && (this.values[c] || this.notes[c] || this.corner[c]));
     if (!list.length) return;
     this.checkpoint();
@@ -311,14 +358,29 @@ export class Game {
   }
 
   undo() {
+    if (this.paused) return;
     const s = this.undoStack.pop(); if (!s) return;
-    this.redoStack.push(this.snapshot());
+    const now = this.snapshot();
+    this.redoStack.push(now);
     this.restore(s); this.clearHint();
+    this.showChange(now);
   }
   redo() {
+    if (this.paused) return;
     const s = this.redoStack.pop(); if (!s) return;
-    this.undoStack.push(this.snapshot());
+    const now = this.snapshot();
+    this.undoStack.push(now);
     this.restore(s); this.clearHint();
+    this.showChange(now);
+  }
+  /** After undo/redo, select the cell that changed, so you can see what was undone. */
+  showChange(before) {
+    if (this.lockMode) return;
+    for (let c = 0; c < 81; c++) {
+      if (this.values[c] !== before.values[c] || this.notes[c] !== before.notes[c] || this.corner[c] !== before.corner[c] || this.colors[c] !== before.colors[c]) {
+        this.multi.clear(); this.selected = c; return;
+      }
+    }
   }
 
   /** True when every empty cell has pencil marks (so the button offers to clear them). */
@@ -348,6 +410,7 @@ export class Game {
 
   /** Fill notes button: fills every cell's notes, or clears them if they're already filled. */
   toggleAllNotes() {
+    if (this.paused || this.isSolved) return;
     if (this.notesFilled) this.clearAllNotes(); else this.fillAllNotes();
   }
 
@@ -360,6 +423,7 @@ export class Game {
 
   /** Each request goes one level deeper: 1 technique, 2 where, 3 the move. */
   requestHint() {
+    if (this.paused || this.isSolved) return;
     if (!this.hint) {
       this.hint = this.cm ? variantHint(this.cm, this.values, this.notes, this.solution) : getHint(this.values, this.notes, this.solution);
       this.hintLevel = 1;
@@ -369,7 +433,7 @@ export class Game {
   clearHint() { this.hint = null; this.hintLevel = 0; }
 
   applyHint() {
-    if (this.hint?.kind !== "step") return;
+    if (this.paused || this.hint?.kind !== "step") return;
     const st = this.hint.step;
     const state = this.candidateState();
     this.checkpoint();
@@ -380,15 +444,13 @@ export class Game {
       this.notes[e.cell] &= ~bit(e.digit);
     }
     for (const p of st.placements) {
-      this.values[p.cell] = p.digit; this.notes[p.cell] = 0; this.corner[p.cell] = 0;
-      if (this.autoRemoveNotes) for (const q of this.noteMates(p.cell)) this.notes[q] &= ~bit(p.digit);
+      this.place(p.cell, p.digit, this.autoRemoveNotes);
       this.selected = p.cell;
-      this.pulseAround(p.cell);
     }
   }
 
   fixHintProblem() {
-    const h = this.hint; if (!h) return;
+    const h = this.hint; if (!h || this.paused) return;
     if (h.kind === "mistakes") { this.checkpoint(); for (const c of h.cells) this.values[c] = 0; }
     else if (h.kind === "badNotes") {
       const cells = h.cells;
@@ -400,10 +462,10 @@ export class Game {
 
   revealCell() {
     const c = this.selected;
-    if (c === null || this.values[c] === this.solution[c]) return;
+    if (this.paused || c === null || this.values[c] === this.solution[c]) return;
     this.checkpoint();
     this.assisted = true;
-    this.values[c] = this.solution[c]; this.notes[c] = 0; this.corner[c] = 0; this.hintsUsed++;
-    this.pulseAround(c);
+    this.place(c, this.solution[c], this.autoRemoveNotes);
+    this.hintsUsed++;
   }
 }
