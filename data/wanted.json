@@ -49,7 +49,7 @@
   "antiKnight+quadruple|5": 1,
   "antiKnight+palindrome+sandwich|5": 1,
   "antiKing+greaterThan+xv|4": 1,
-  "antiKnight+evenOdd+renban|5": 1,
+  "antiKnight+evenOdd+renban|5": 2,
   "antiKing+antiKnight+quadruple|4": 3,
   "antiKing+palindrome|5": 1,
   "renban+thermo|5": 1,
@@ -265,5 +265,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-18"
+ "updated": "2026-12-20"
 }
