@@ -69,7 +69,7 @@
   "kropki+windoku|5": 1,
   "diagonal+germanWhisper+nonConsecutive|5": 1,
   "diagonal+kropki|4": 1,
-  "germanWhisper+greaterThan|4": 1
+  "germanWhisper+greaterThan|4": 2
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2
@@ -270,5 +270,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-20"
+ "updated": "2026-12-22"
 }
