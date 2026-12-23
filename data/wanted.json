@@ -69,7 +69,8 @@
   "kropki+windoku|5": 1,
   "diagonal+germanWhisper+nonConsecutive|5": 1,
   "diagonal+kropki|4": 1,
-  "germanWhisper+greaterThan|4": 2
+  "germanWhisper+greaterThan|4": 2,
+  "arrow+sandwich|4": 1
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2
