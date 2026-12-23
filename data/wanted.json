@@ -32,7 +32,7 @@
   "arrow+windoku|5": 1,
   "germanWhisper+nonConsecutive+xv|5": 3,
   "palindrome+windoku|5": 1,
-  "nonConsecutive+renban+thermo|4": 1,
+  "nonConsecutive+renban+thermo|4": 2,
   "antiKing+germanWhisper+thermo|4": 1,
   "antiKnight+killer+thermo|4": 6,
   "antiKnight+nonConsecutive+palindrome|5": 1,
