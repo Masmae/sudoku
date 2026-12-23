@@ -47,7 +47,7 @@
   "evenOdd+quadruple+thermo|5": 2,
   "arrow+greaterThan+nonConsecutive|5": 3,
   "antiKnight+quadruple|5": 1,
-  "antiKnight+palindrome+sandwich|5": 1,
+  "antiKnight+palindrome+sandwich|5": 2,
   "antiKing+greaterThan+xv|4": 1,
   "antiKnight+evenOdd+renban|5": 2,
   "antiKing+antiKnight+quadruple|4": 3,
@@ -270,5 +270,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-22"
+ "updated": "2026-12-23"
 }
