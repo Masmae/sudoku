@@ -45,7 +45,7 @@
   "nonConsecutive+palindrome|5": 1,
   "germanWhisper+palindrome|5": 1,
   "evenOdd+quadruple+thermo|5": 2,
-  "arrow+greaterThan+nonConsecutive|5": 3,
+  "arrow+greaterThan+nonConsecutive|5": 4,
   "antiKnight+quadruple|5": 1,
   "antiKnight+palindrome+sandwich|5": 2,
   "antiKing+greaterThan+xv|4": 1,
@@ -273,5 +273,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-25"
+ "updated": "2026-12-26"
 }
