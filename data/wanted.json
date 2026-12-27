@@ -75,7 +75,8 @@
   "antiKnight+evenOdd+kropki|4": 2,
   "quadruple+renban|5": 1,
   "kropki+sandwich|4": 1,
-  "nonConsecutive+quadruple|4": 1
+  "nonConsecutive+quadruple|4": 1,
+  "quadruple+thermo|5": 1
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2
