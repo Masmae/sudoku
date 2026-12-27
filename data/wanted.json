@@ -67,7 +67,7 @@
   "greaterThan+xv|5": 1,
   "evenOdd+xv|4": 1,
   "kropki+windoku|5": 1,
-  "diagonal+germanWhisper+nonConsecutive|5": 1,
+  "diagonal+germanWhisper+nonConsecutive|5": 2,
   "diagonal+kropki|4": 2,
   "germanWhisper+greaterThan|4": 2,
   "arrow+sandwich|4": 1,
