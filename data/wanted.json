@@ -77,7 +77,8 @@
   "kropki+sandwich|4": 1,
   "nonConsecutive+quadruple|4": 1,
   "quadruple+thermo|5": 1,
-  "consecutive+thermo|5": 1
+  "consecutive+thermo|5": 1,
+  "diagonal+evenOdd|5": 1
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2
