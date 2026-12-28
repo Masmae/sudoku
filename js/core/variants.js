@@ -344,6 +344,41 @@ export const BANK_TRIPLES = (() => {
 /** All mixes in the prebuilt dataset. */
 export const BANK_COMBOS = [...ALL_PAIRS, ...BANK_TRIPLES];
 
+const hashText = (text) => { let h = 2166136261; for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+const mixOf = (p) => p.variants ?? [p.variant];
+
+/**
+ * The daily variant for `id` ("2026-11-23"): always a mix, chosen from the cloud-built bank by the
+ * date alone, so every device with the same bank gets the same puzzle. Hard, Expert and Master
+ * take turns; Hard and Expert days are pairs, Master days may be a pair or a three-way mix. Each
+ * mix belongs to odd or even days (by a hash of its name), so two days in a row never share a mix.
+ * `avoid` is one more mix key to skip (the daily actually fixed yesterday, if any).
+ * Falls back to a single variant only when the bank holds no mixes at all.
+ */
+export function pickDailyMix(bank, id, avoid = null) {
+  const day = Math.floor(Date.parse(id + "T00:00:00Z") / 86400000);
+  const level = 3 + (day % 3);                                    // Hard, Expert, Master in turn
+  const sized = (p) => { const n = mixOf(p).length; return level === 5 ? n >= 2 : n === 2; };
+  const fresh = (p) => { const k = comboKey(mixOf(p)); return k !== avoid && (hashText(k) & 1) === (day & 1); };
+  const mix = (p) => mixOf(p).length >= 2;
+  const wanted = [
+    (p) => p.difficulty === level && sized(p) && fresh(p),
+    (p) => p.difficulty >= 3 && sized(p) && fresh(p),
+    (p) => p.difficulty >= 3 && mix(p) && fresh(p),
+    (p) => mix(p) && fresh(p),
+    (p) => p.difficulty >= 3 && mix(p) && comboKey(mixOf(p)) !== avoid,
+    mix,
+  ];
+  const seeded = (list) => list.sort((a, b) => (a.puzzle < b.puzzle ? -1 : 1))[hashText(id) % list.length];
+  for (const ok of wanted) {
+    const list = bank.filter(ok);
+    if (list.length) return seeded(list);
+  }
+  if (bank.length) console.warn(`Daily variant ${id}: the puzzle bank has no mixes, so today is a single variant.`);
+  const hard = bank.filter((p) => p.difficulty >= 3);
+  return hard.length ? seeded(hard) : bank.length ? seeded(bank.slice()) : null;
+}
+
 /** Does a complete grid satisfy every constraint of the model? */
 export function satisfies(cm, values) {
   for (let c = 0; c < 81; c++) {

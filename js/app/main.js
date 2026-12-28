@@ -12,7 +12,7 @@ import {
   TECHNIQUES, T, DIFFICULTIES, difficultyTitle, placesDigits, withArticle, nudge, resultText, cellName, cellNames,
   candidateState, drillState, firstStep, judgeDrill, ck, has, parsePuzzle, hasNoConflicts, bruteSolve, SolveState, nextStep,
   puzzleString, logicalSolve, gradePuzzle, VARIANTS, VARIANT, VariantState, variantNextStep,
-  canCombine, comboKey, comboName, surpriseCombo, BANK_COMBOS, seededRandom, shuffle,
+  canCombine, comboKey, comboName, surpriseCombo, BANK_COMBOS, pickDailyMix, seededRandom, shuffle,
 } from "../core/index.js";
 
 // ---------------- App state ----------------
@@ -338,8 +338,8 @@ function challengePuzzle(kind, id) {
   const size = (p) => (p.variants ?? [p.variant]).length;
   let p;
   if (kind === "dailyV") {
-    const level = 3 + (Math.floor(Date.parse(id + "T00:00:00Z") / 86400000) % 3);     // Hard, Expert, Master in turn
-    p = seededPick(id, [(x) => x.difficulty === level && size(x) <= 2, (x) => x.difficulty >= 3 && size(x) <= 2, (x) => x.difficulty >= 3]);
+    const yesterday = kept?.id === addDays(id, -1) && kept.puzzle ? comboKey(variantIds(kept.puzzle)) : null;
+    p = pickDailyMix(app.lib.variantBank, id, yesterday);
   } else {
     p = seededPick(id, [(x) => x.difficulty === 5 && size(x) === 3, (x) => x.difficulty >= 4 && size(x) === 3, (x) => x.difficulty >= 4 && size(x) === 2, (x) => x.difficulty >= 3]);
   }
