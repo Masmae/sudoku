@@ -5,6 +5,7 @@ import { Game, AUTOCOMPLETE_MAX_EMPTY } from "./game.js";
 import { BoardView, highlightsFor, emptyHighlights, miniBoard } from "./boardview.js";
 import { today, addDays, niceDate, parseDate, dateKey, streak, bestStreak, encodeShare, decodeShare, variantIcon, solveChart } from "./extras.js";
 import { CONTENT } from "./content.js";
+import { LOOKS, migrateSettings, applyLook, watchSystemMode } from "./theme.js";
 import * as cloud from "./cloud.js";
 import { record, recordDrill, cleanCount, isMastered, reviewDue, accuracy, nextToLearn, CLEAN_TO_MASTER } from "./mastery.js";
 import {
@@ -16,12 +17,11 @@ import {
 
 // ---------------- App state ----------------
 const DEFAULT_SETTINGS = { showMistakes: true, autoRemoveNotes: true, showRemaining: true, autocomplete: true, noteWarnings: true, theme: "system",
-  zen: false, accent: "blue", lastLevel: 3, lastVariantLevel: 3, startOn: "games" };
-const ACCENTS = [["blue", "Blue"], ["teal", "Teal"], ["violet", "Violet"], ["amber", "Amber"], ["rose", "Rose"]];
+  zen: false, look: "baize", lastLevel: 3, lastVariantLevel: 3, startOn: "games" };
 const COLOR_NAMES = ["", "Yellow", "Green", "Blue", "Pink", "Orange", "Purple"];
 const app = {
   lib: new Library(),
-  settings: { ...DEFAULT_SETTINGS, ...store.load("settings", {}) },
+  settings: { ...DEFAULT_SETTINGS, ...migrateSettings(store.load("settings", {})) },
   stats: store.load("stats", { solved: {}, best: {} }),
   progress: store.load("progress", {}),
   games: {},      // the game in progress of each kind (see SLOTS)
@@ -77,13 +77,7 @@ function announce(text) {
 }
 let cleanup = () => {};
 
-function saveSettings() { store.save("settings", app.settings); applyTheme(); }
-function applyTheme() {
-  if (app.settings.theme === "system") document.documentElement.removeAttribute("data-theme");
-  else document.documentElement.setAttribute("data-theme", app.settings.theme);
-  if (ACCENTS.some(([id]) => id === app.settings.accent) && app.settings.accent !== "blue") document.documentElement.setAttribute("data-accent", app.settings.accent);
-  else document.documentElement.removeAttribute("data-accent");
-}
+function saveSettings() { store.save("settings", app.settings); applyLook(app.settings); }
 function saveGame() {
   const g = app.game;
   if (!g) return;
@@ -139,14 +133,14 @@ const dots = (n) => h("span", { class: "dots", "aria-label": `${n} of ${CLEAN_TO
  */
 function learnNextCard() {
   const next = nextToLearn(app.progress, TECHNIQUES);
-  if (!next) return h("div", { class: "card learn-next" }, h("div", { class: "eyebrow" }, "ALL MASTERED"),
+  if (!next) return h("div", { class: "card learn-next" }, h("div", { class: "eyebrow" }, "All mastered"),
     h("p", {}, `You've mastered all ${TECHNIQUES.length} techniques. Reviews come back here when they're due.`));
   const t = T[next.id], r = mastery(next.id);
   const review = next.why === "review";
   const sub = review ? "Mastered. One clean drill keeps it fresh."
     : r.tries ? `${cleanCount(r)} of ${CLEAN_TO_MASTER} clean drills · ${difficultyTitle(t.difficulty)}` : `${difficultyTitle(t.difficulty)} · ${CONTENT[t.id].summary}`;
   return h("div", { class: "card learn-next" },
-    h("div", { class: "eyebrow" }, review ? "REVIEW DUE" : "LEARN NEXT"),
+    h("div", { class: "eyebrow" }, review ? "Review due" : "Learn next"),
     h("div", { class: "title" }, t.name),
     h("p", { class: "small muted" }, sub),
     h("div", { class: "btn-row" },
@@ -562,6 +556,7 @@ function viewPlay() {
     const names = TECHNIQUES.filter((t) => t.difficulty === d.id).slice(0, 4).map((t) => t.name).join(", ") + (d.id > 1 ? "…" : "");
     const solved = app.stats.solved[d.id] ?? 0, best = app.stats.best[d.id];
     return h("button", { class: "row", onclick: () => newClassic(d.id) },
+      h("span", { class: "lvl-mark", "data-level": d.id, "aria-hidden": "true" }, [1, 2, 3, 4, 5].map((k) => h("i", { class: k <= d.id ? "on" : null }))),
       h("div", { class: "grow" }, h("div", { class: "title" }, d.title), h("div", { class: "sub" }, names)),
       h("span", { class: "badge" }, solved ? `${solved} solved` : "", best ? h("span", { class: "badge-2" }, `best ${timeString(best)}`) : null),
       h("span", { class: "chev" }, icon("chevron")));
@@ -573,7 +568,7 @@ function viewPlay() {
     h("div", { class: "page-title" }, h("h1", {}, "Sudoku")),
     going.length ? h("div", { class: "section continues" }, going.map((g) => h("button", { class: "card continue", onclick: () => openGame(g) },
       miniBoard(g.values, g.givens),
-      h("div", { class: "grow" }, h("div", { class: "eyebrow" }, "CONTINUE"), h("div", { class: "title" }, g.daily ? `Daily · ${puzzleTitle(g.puzzle)}` : puzzleTitle(g.puzzle)),
+      h("div", { class: "grow" }, h("div", { class: "eyebrow" }, "Continue"), h("div", { class: "title" }, g.daily ? `Daily · ${puzzleTitle(g.puzzle)}` : puzzleTitle(g.puzzle)),
         h("div", { class: "sub" }, `${Math.round(100 * filledShare(g))}% filled${app.settings.zen ? "" : ` · ${timeString(g.elapsed)}`}`),
         h("div", { class: "bar" }, h("i", { style: { width: `${100 * filledShare(g)}%` } }))),
       h("span", { class: "chev" }, icon("chevron"))))) : null,
@@ -678,11 +673,10 @@ function viewGame() {
   mount(h("div", { class: "game" },
     h("div", { class: "board-col" },
       h("div", { class: "game-top" }, h("a", { class: "icon-btn", href: "#/play", "aria-label": "Back" }, icon("back")),
-        h("span", { class: "grow" }), hintsEl,
+        h("div", { class: "game-info" }, h("span", { class: "level" }, puzzleTitle(g.puzzle)), h("span", { class: "game-stats" }, mistakesEl, hintsEl)),
+        h("span", { class: "timer" }, timeEl, pauseBtn),
         g.cm ? h("button", { class: "menu-btn rules-btn", "aria-label": "Rules", onclick: () => showRules(g.puzzle) }, "Rules") : null,
         menuBtn),
-      h("div", { class: "game-status" }, mistakesEl, h("span", { class: "level" }, puzzleTitle(g.puzzle)),
-        h("span", { class: "timer" }, timeEl, pauseBtn)),
       h("div", { class: "board-holder" }, board.el, resumeBtn)),
     deck));
 
@@ -1229,7 +1223,7 @@ function viewPath(mode) {
     list.querySelector(".chip.on")?.scrollIntoView({ block: "nearest", inline: "nearest" });
     refill(info,
       hadMistakes ? h("p", { class: "small muted" }, "Your incorrect entries were left out of this path.") : null,
-      h("div", { class: "eyebrow" }, difficultyTitle(t.difficulty).toUpperCase()),
+      h("div", { class: "eyebrow" }, difficultyTitle(t.difficulty)),
       h("h3", {}, t.name),
       h("p", { class: "path-text" }, `${st.explanation}\n\n${resultText(st)}`),
       h("div", { class: "btn-row" },
@@ -1300,7 +1294,7 @@ function viewTechnique(id) {
   } }, "Play a full puzzle that needs it");
   mount(h("div", { class: "detail" },
     h("a", { class: "back", href: "#/learn" }, icon("back"), "Learn"),
-    h("div", {}, h("div", { class: "eyebrow" }, difficultyTitle(t.difficulty).toUpperCase()), h("h1", {}, t.name),
+    h("div", {}, h("div", { class: "eyebrow" }, difficultyTitle(t.difficulty)), h("h1", {}, t.name),
       h("p", { class: "small muted mastery-line" }, masteryLine(id))),
     h("p", {}, c.summary),
     h("div", {}, h("h3", {}, "How to spot it"), h("p", { class: "muted" }, c.spot)),
@@ -1489,10 +1483,12 @@ function viewSettings() {
   const drawTheme = () => theme.replaceChildren(...[["system", "System"], ["light", "Light"], ["dark", "Dark"]].map(([v, l]) =>
     h("button", { "aria-pressed": String(app.settings.theme === v), onclick: () => { app.settings.theme = v; saveSettings(); drawTheme(); } }, l)));
   drawTheme();
-  const accent = h("div", { class: "swatches", role: "group", "aria-label": "Accent color" });
-  const drawAccent = () => accent.replaceChildren(...ACCENTS.map(([id, name]) =>
-    h("button", { class: `swatch accent-${id}`, "aria-label": name, "aria-pressed": String(app.settings.accent === id), onclick: () => { app.settings.accent = id; saveSettings(); drawAccent(); } })));
-  drawAccent();
+  const looks = h("div", { class: "looks", role: "group", "aria-label": "Theme" });
+  const drawLooks = () => looks.replaceChildren(...LOOKS.map((l) =>
+    h("button", { class: `look-card look-${l.id}`, "aria-pressed": String(app.settings.look === l.id), onclick: () => { app.settings.look = l.id; saveSettings(); drawLooks(); } },
+      h("span", { class: "look-swatch", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("i")),
+      h("span", { class: "look-name" }, l.name), h("span", { class: "look-note" }, l.note))));
+  drawLooks();
   const startOn = h("div", { class: "segmented", role: "group", "aria-label": "Open the app on" });
   const drawStart = () => startOn.replaceChildren(...[["games", "Games"], ["sudoku", "Sudoku"]].map(([v, l]) =>
     h("button", { "aria-pressed": String(app.settings.startOn === v), onclick: () => { app.settings.startOn = v; saveSettings(); drawStart(); } }, l)));
@@ -1510,8 +1506,8 @@ function viewSettings() {
       toggle("autocomplete", `Offer autocomplete when only singles remain (≤ ${AUTOCOMPLETE_MAX_EMPTY} cells)`),
       toggle("zen", "Zen mode", "Hides the timer and the mistake count while you play."))),
     h("div", { class: "section" }, h("h2", {}, "Look"), h("div", { class: "list" },
+      h("div", { class: "toggle-row stacked" }, h("span", {}, "Theme"), looks),
       h("div", { class: "toggle-row" }, h("span", {}, "Appearance"), theme),
-      h("div", { class: "toggle-row" }, h("span", {}, "Accent color"), accent),
       h("div", { class: "toggle-row" }, h("span", {}, "Open on"), startOn))),
     h("div", { class: "section" }, h("h2", {}, "Progress"),
       h("div", { class: "tiles four" }, tile(classic, "classic solved"), tile(variants, "variants solved"), tile(`${mastered}/${TECHNIQUES.length}`, "techniques mastered"), tile(streak(app.stats.daily), "day streak")),
@@ -1668,7 +1664,7 @@ function viewReview() {
     slider.value = String(i);
     refill(info,
       !moves.length ? h("p", {}, "No moves were recorded for this puzzle.") : null,
-      h("div", { class: "eyebrow" }, `MOVE ${i} OF ${moves.length}`),
+      h("div", { class: "eyebrow" }, `Move ${i} of ${moves.length}`),
       h("h3", {}, m ? (m.d ? `${cellName(m.c)} = ${m.d}` : `${cellName(m.c)} cleared`) : "The starting position"),
       m ? h("p", { class: "muted" }, `At ${timeString(m.t)}, after ${timeString(think[i - 1])} of thinking.${m.a ? " Filled in by a hint, reveal or autocomplete." : ""}${m.d && m.d !== g.solution[m.c] ? " This one was a mistake." : ""}`) : null,
       slider,
@@ -1697,7 +1693,9 @@ function viewReview() {
 }
 
 // ---------------- Boot ----------------
-applyTheme();
+store.save("settings", app.settings);   // keeps the migrated form (the old accent color is now the theme)
+applyLook(app.settings);
+watchSystemMode(() => app.settings);
 // Offline support (needs https or localhost; harmless elsewhere).
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});

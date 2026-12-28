@@ -1,0 +1,7 @@
+The fonts in this folder are latin subsets of Google Fonts releases, each under the
+SIL Open Font License 1.1 (https://openfontlicense.org):
+
+- Besley: Copyright The Besley Project Authors
+- Hanken Grotesk: Copyright The Hanken Grotesk Project Authors
+- Libre Caslon Text and Libre Caslon Display: Copyright Impallari Type
+- Overpass: Copyright Delve Withrington, Dave Bailey and Thomas Jockin

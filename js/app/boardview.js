@@ -90,6 +90,7 @@ export class BoardView {
     if (key === this.variantKey) return;
     this.variantKey = key;
     this.variantSvg.replaceChildren(variantDefs(), drawVariant(features));
+    this.board.classList.toggle("variant", !!features);
     this.board.classList.toggle("killer", !!features?.cages);
     // The cell holding a cage's sum keeps its notes below the label.
     this.labelCells = new Set((features?.cages ?? []).map((cage) => Math.min(...cage.cells)));
