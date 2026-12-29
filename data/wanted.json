@@ -81,7 +81,8 @@
   "diagonal+evenOdd|5": 1,
   "antiKnight+nonConsecutive+renban|5": 1,
   "antiKing+kropki|4": 1,
-  "evenOdd+germanWhisper|5": 1
+  "evenOdd+germanWhisper|5": 1,
+  "windoku+xv|4": 1
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2
