@@ -79,7 +79,8 @@
   "quadruple+thermo|5": 1,
   "consecutive+thermo|5": 1,
   "diagonal+evenOdd|5": 1,
-  "antiKnight+nonConsecutive+renban|5": 1
+  "antiKnight+nonConsecutive+renban|5": 1,
+  "antiKing+kropki|4": 1
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2
