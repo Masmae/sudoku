@@ -60,7 +60,7 @@
   "antiKing+diagonal+kropki|4": 2,
   "diagonal+renban|4": 1,
   "antiKing+nonConsecutive+sandwich|5": 1,
-  "evenOdd+germanWhisper+quadruple|5": 1,
+  "evenOdd+germanWhisper+quadruple|5": 2,
   "antiKnight+nonConsecutive+palindrome|4": 1,
   "killer+windoku|5": 1,
   "germanWhisper+palindrome|4": 1,
