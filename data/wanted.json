@@ -79,7 +79,7 @@
   "quadruple+thermo|5": 1,
   "consecutive+thermo|5": 1,
   "diagonal+evenOdd|5": 1,
-  "antiKnight+nonConsecutive+renban|5": 1,
+  "antiKnight+nonConsecutive+renban|5": 2,
   "antiKing+kropki|4": 1,
   "evenOdd+germanWhisper|5": 1,
   "windoku+xv|4": 1
