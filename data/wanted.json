@@ -82,10 +82,12 @@
   "antiKnight+nonConsecutive+renban|5": 2,
   "antiKing+kropki|4": 1,
   "evenOdd+germanWhisper|5": 1,
-  "windoku+xv|4": 1
+  "windoku+xv|4": 1,
+  "consecutive+renban|4": 2
  },
  "missed": {
-  "antiKnight+killer+thermo|4": 2
+  "antiKnight+killer+thermo|4": 2,
+  "consecutive+renban|4": 1
  },
  "ratings": {
   "antiKing+germanWhisper": {
@@ -283,5 +285,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-30"
+ "updated": "2026-12-31"
 }
