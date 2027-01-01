@@ -86,7 +86,9 @@
   "consecutive+renban|4": 2,
   "antiKing+nonConsecutive|4": 1,
   "kropki+xv|4": 1,
-  "evenOdd+quadruple+xv|4": 1
+  "evenOdd+quadruple+xv|4": 1,
+  "evenOdd+quadruple+xv|3": 1,
+  "arrow+greaterThan+nonConsecutive|4": 1
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2,
@@ -177,8 +179,9 @@
    "ok": 3
   },
   "evenOdd+quadruple+xv": {
-   "fun": 1,
-   "ok": 1
+   "fun": 2,
+   "ok": 1,
+   "hard": 1
   },
   "diagonal+nonConsecutive+palindrome": {
    "fun": 1,
