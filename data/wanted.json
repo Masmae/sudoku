@@ -3,7 +3,7 @@
  "played": {
   "xv|4": 1,
   "antiKing+germanWhisper|4": 1,
-  "nonConsecutive+xv|4": 1,
+  "nonConsecutive+xv|4": 2,
   "antiKnight+diagonal|4": 1,
   "antiKnight+diagonal|3": 1,
   "antiKnight+palindrome+sandwich|4": 3,
