@@ -85,7 +85,8 @@
   "windoku+xv|4": 1,
   "consecutive+renban|4": 2,
   "antiKing+nonConsecutive|4": 1,
-  "kropki+xv|4": 1
+  "kropki+xv|4": 1,
+  "evenOdd+quadruple+xv|4": 1
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2,
