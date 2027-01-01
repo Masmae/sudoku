@@ -83,7 +83,8 @@
   "antiKing+kropki|4": 1,
   "evenOdd+germanWhisper|5": 1,
   "windoku+xv|4": 1,
-  "consecutive+renban|4": 2
+  "consecutive+renban|4": 2,
+  "antiKing+nonConsecutive|4": 1
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2,
@@ -285,5 +286,5 @@
    "ok": 1
   }
  },
- "updated": "2026-12-31"
+ "updated": "2027-01-01"
 }
