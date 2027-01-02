@@ -89,7 +89,7 @@
   "evenOdd+quadruple+xv|4": 1,
   "evenOdd+quadruple+xv|3": 1,
   "arrow+greaterThan+nonConsecutive|4": 1,
-  "antiKing+germanWhisper+greaterThan|4": 1
+  "antiKing+germanWhisper+greaterThan|4": 2
  },
  "missed": {
   "antiKnight+killer+thermo|4": 2,
@@ -296,5 +296,5 @@
    "easy": 1
   }
  },
- "updated": "2027-01-01"
+ "updated": "2027-01-02"
 }
